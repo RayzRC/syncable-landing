@@ -1,0 +1,183 @@
+// ===== EDIT THESE =====
+var FORM_URL_EN = "https://forms.gle/wv4cTkYiZbuBFXEi9";  // English form
+var FORM_URL_MS = "https://forms.gle/T8iqArDhojGCt6QH9";     // paste your Bahasa Malaysia form link here (if empty, the English form is used)
+var WA_NUMBER = "601136514588";       // e.g. "60123456789" (no + or spaces). Empty = WhatsApp button hidden
+var FORM_SRC_ENTRY = "";  // optional: Google Form prefill id, e.g. "entry.123456789"
+// ======================
+var T = {
+ "ms": {
+  "nav_home": "Utama",
+  "nav_about": "Tentang kami",
+  "nav_join": "Daftar",
+  "nav_demo": "Cuba demo",
+  "try_guest": "Cuba sebagai tetamu",
+  "try_host": "Cuba sebagai hos",
+  "demo_h2": "Cuba sendiri",
+  "dg_h": "Sebagai tetamu",
+  "dg_p": "Pilih tarikh kosong dan hantar permohonan tempahan, seperti tetamu anda.",
+  "dg_btn": "Buka halaman tetamu",
+  "dh_h": "Sebagai hos",
+  "dh_p": "Log masuk dengan akaun demo ini untuk lihat kalendar, sahkan tempahan dan tanda deposit:",
+  "dh_btn": "Buka log masuk hos",
+  "d_note": "Ini akaun demo dengan data palsu. Sesiapa boleh nampak data ini, jadi jangan masukkan nama atau nombor sebenar.",
+  "pill": "Untuk homestay & chalet kecil di Sabah",
+  "h1": "Satu kalendar untuk semua tempahan. Tiada lagi double booking.",
+  "lead": "Tempahan dari Agoda, WhatsApp, walk-in dan travel agent masuk dalam satu tempat. Tetamu nampak tarikh kosong dan hantar permintaan. Anda sahkan. Tarikh terus ditutup.",
+  "cta1": "Daftar awal (percuma)",
+  "cta2": "Cuba demo tetamu",
+  "h2a": "Kenapa kami buat ini",
+  "s1": "hos yang kami temu bual pernah ada masalah kalendar, deposit atau tetamu tidak hadir.",
+  "s2": "pernah kena double booking dan rugi duit.",
+  "s3": "pemilik yang cuba demo kami berjaya guna sendiri. Skor kemudahan purata 4.6 / 5.",
+  "src": "Sumber: temu bual Task 1 (5 hos Sabah) dan ujian MVP Disember 2026 (5 pemilik). Sampel kecil, projek pelajar.",
+  "h2b": "Cara ia berfungsi",
+  "st1": "<b>Masukkan tempahan</b> dari WhatsApp, walk-in atau Agoda dalam satu kalendar, siap label sumber.",
+  "st2": "<b>Tetamu buka pautan anda</b>, nampak tarikh kosong sahaja (tanpa nama atau nombor), dan hantar permintaan.",
+  "st3": "<b>Anda sahkan atau tolak.</b> Tarikh yang disahkan ditutup. Tetamu dapat butiran deposit dan peraturan rumah.",
+  "demo": "Semua gambar guna data demo. Tiada pembayaran dikendalikan; tetamu bayar terus kepada hos.",
+  "h2p": "Harga",
+  "p1h": "Percuma sekarang",
+  "p1": "Pengguna awal guna SyncAble tanpa bayaran semasa tempoh ujian.",
+  "p2h": "Kemudian: komisen kecil",
+  "p2": "Sasaran sehingga sekitar 10% setiap tempahan, bayar hanya bila ada tempahan.",
+  "p3h": "Atau bayaran tetap",
+  "p3": "Pilihan sekitar RM99 sebulan atau kurang. Harga akhir kami tentukan bersama pengguna awal.",
+  "pnote": "Harga ini masih dalam ujian, bukan harga muktamad.",
+  "h2c": "Jadi pengguna awal kami",
+  "cta_p": "Isi borang ringkas (1 minit). Kami akan hubungi anda melalui WhatsApp untuk bantu sediakan kalendar anda. Percuma untuk pengguna awal.",
+  "cta3": "Isi borang pendaftaran",
+  "wa": "Chat dengan kami di WhatsApp",
+  "pdpa": "Dengan mendaftar, anda bersetuju kami menghubungi anda tentang SyncAble. Data anda hanya untuk projek ini dan tidak dikongsi (PDPA).",
+  "foot": "SyncAble ialah projek pelajar UMS (KT34302 Technopreneurship, Fakulti Komputeran dan Informatik). Kami tidak menjual apa-apa lagi, hanya menguji idea ini dengan pemilik homestay sebenar.",
+  "a_h1": "Tentang kami",
+  "a_lead": "Kami empat pelajar UMS yang mahu bantu homestay kecil di Sabah supaya tidak lagi pening dengan tempahan bertindih.",
+  "a_h2a": "Kisah kami",
+  "a_p1": "Ramai pemilik homestay di Sabah ambil tempahan dari banyak tempat: WhatsApp, Facebook, panggilan telefon, walk-in, Agoda dan Booking.com. Tarikh sering disimpan dalam chat atau buku nota, jadi senang tersilap.",
+  "a_p2": "Untuk projek kursus Technopreneurship, kami temu bual 5 pemilik di Sabah. Empat daripada lima pernah ada masalah kalendar, deposit atau tetamu tidak hadir, dan tiga pernah kena double booking. Daripada situlah SyncAble bermula.",
+  "a_h2b": "Misi kami",
+  "a_m": "Beri pemilik homestay kecil satu kalendar yang mudah, dalam Bahasa Malaysia dan English, yang berfungsi di telefon dan masih membenarkan mereka berhubung dengan tetamu melalui WhatsApp.",
+  "a_h2c": "Apa yang kami sudah buat",
+  "t1h": "Nov 2026: Temu bual",
+  "t1": "Bercakap dengan 5 pemilik homestay di Sabah untuk faham masalah sebenar.",
+  "t2h": "Dis 2026: Bina MVP",
+  "t2": "Bina kalendar hos, halaman tempahan tetamu dan halaman status, dengan sokongan BM dan English.",
+  "t3h": "Dis 2026: Ujian pengguna",
+  "t3": "5 pemilik dan 3 tetamu mencuba. Semua berjaya guna sendiri. Kami baiki 4 masalah yang mereka jumpa.",
+  "t4h": "Seterusnya",
+  "t4": "Kempen pra-pelancaran 7 hari untuk mencari pengguna awal.",
+  "a_h2d": "Pasukan",
+  "a_note": "Pelajar Fakulti Komputeran dan Informatik, Universiti Malaysia Sabah.",
+  "a_h2e": "Prinsip kami",
+  "a_v": "Kami jujur tentang angka kami. Sampel ujian kecil dan ini masih projek pelajar. Kami tidak guna ulasan palsu dan tidak beli pengikut.",
+  "a_h2f": "Hubungi kami",
+  "a_c": "Ada soalan atau mahu cuba? Isi borang pendaftaran atau chat dengan kami."
+ },
+ "en": {
+  "nav_home": "Home",
+  "nav_about": "About us",
+  "nav_join": "Join",
+  "nav_demo": "Try demo",
+  "try_guest": "Try as guest",
+  "try_host": "Try as host",
+  "demo_h2": "Try it yourself",
+  "dg_h": "As a guest",
+  "dg_p": "Pick free dates and send a booking request, like your own guests would.",
+  "dg_btn": "Open the guest page",
+  "dh_h": "As a host",
+  "dh_p": "Log in with this demo account to see the calendar, confirm bookings and mark deposits:",
+  "dh_btn": "Open the host login",
+  "d_note": "This is a demo account with fake data. Anyone can see this data, so do not enter real names or numbers.",
+  "pill": "For small homestays & chalets in Sabah",
+  "h1": "One calendar for every booking. No more double booking.",
+  "lead": "Bookings from Agoda, WhatsApp, walk-ins and travel agents go in one place. Guests see free dates and send a request. You confirm. The dates close right away.",
+  "cta1": "Join early (free)",
+  "cta2": "Try the guest demo",
+  "h2a": "Why we built this",
+  "s1": "hosts we interviewed had a recent problem with their calendar, deposits or no-shows.",
+  "s2": "had a double booking that cost them money.",
+  "s3": "owners who tried our demo finished it alone. Average ease score 4.6 / 5.",
+  "src": "Sources: Task 1 interviews (5 Sabah hosts) and MVP tests in December 2026 (5 owners). Small sample, student project.",
+  "h2b": "How it works",
+  "st1": "<b>Add your bookings</b> from WhatsApp, walk-ins or Agoda into one calendar, each with a source label.",
+  "st2": "<b>Guests open your link</b>, see free dates only (no names or numbers), and send a request.",
+  "st3": "<b>You confirm or decline.</b> Confirmed dates are blocked. The guest gets the deposit details and house rules.",
+  "demo": "All screenshots use demo data. No payments are handled; guests pay the host directly.",
+  "h2p": "Pricing",
+  "p1h": "Free for now",
+  "p1": "Early users use SyncAble for free during the test period.",
+  "p2h": "Later: small commission",
+  "p2": "Target of up to about 10% per booking, you pay only when you get bookings.",
+  "p3h": "Or a flat fee",
+  "p3": "An option of about RM99 a month or less. We will decide the final price together with early users.",
+  "pnote": "These prices are still being tested and are not final.",
+  "h2c": "Be one of our first users",
+  "cta_p": "Fill in a short form (1 minute). We will contact you on WhatsApp to help set up your calendar. Free for early users.",
+  "cta3": "Fill in the sign-up form",
+  "wa": "Chat with us on WhatsApp",
+  "pdpa": "By signing up you agree that we may contact you about SyncAble. Your data is used only for this project and is not shared (PDPA).",
+  "foot": "SyncAble is a UMS student project (KT34302 Technopreneurship, Faculty of Computing and Informatics). We are not selling anything yet. We are testing this idea with real homestay owners.",
+  "a_h1": "About us",
+  "a_lead": "We are four UMS students who want to help small homestays in Sabah stop losing sleep over double bookings.",
+  "a_h2a": "Our story",
+  "a_p1": "Many homestay owners in Sabah take bookings from many places: WhatsApp, Facebook, phone calls, walk-ins, Agoda and Booking.com. Dates are often kept in chats or notebooks, so mistakes are easy to make.",
+  "a_p2": "For our Technopreneurship course project, we interviewed 5 owners in Sabah. Four of the five had a recent problem with their calendar, deposits or no-shows, and three had a double booking. That is where SyncAble started.",
+  "a_h2b": "Our mission",
+  "a_m": "Give small homestay owners one simple calendar, in Bahasa Malaysia and English, that works on a phone and still lets them talk to guests on WhatsApp.",
+  "a_h2c": "What we have done so far",
+  "t1h": "Nov 2026: Interviews",
+  "t1": "Talked to 5 homestay owners in Sabah to understand the real problem.",
+  "t2h": "Dec 2026: Built the MVP",
+  "t2": "Built the host calendar, the guest booking page and the status page, with BM and English.",
+  "t3h": "Dec 2026: User testing",
+  "t3": "5 owners and 3 guests tried it. All finished alone. We fixed the 4 problems they found.",
+  "t4h": "Next",
+  "t4": "A 7-day pre-launch campaign to find our first early users.",
+  "a_h2d": "The team",
+  "a_note": "Students of the Faculty of Computing and Informatics, Universiti Malaysia Sabah.",
+  "a_h2e": "Our principles",
+  "a_v": "We are honest about our numbers. Our test sample is small and this is still a student project. We do not use fake reviews and we do not buy followers.",
+  "a_h2f": "Contact us",
+  "a_c": "Have a question or want to try it? Fill in the sign-up form or chat with us."
+ }
+};
+function setLang(l){
+  document.documentElement.lang = l === "ms" ? "ms" : "en";
+  document.querySelectorAll("[data-t]").forEach(function(e){
+    var v = T[l][e.getAttribute("data-t")]; if (v) e.innerHTML = v;
+  });
+  document.getElementById("bm").className = l === "ms" ? "on" : "";
+  document.getElementById("en").className = l === "en" ? "on" : "";
+  try { localStorage.setItem("lang", l); } catch (e) {}
+  if (typeof updateForm === "function") updateForm();
+}
+var p = new URLSearchParams(location.search);
+var src = (p.get("src") || "direct").replace(/[^a-z0-9_-]/gi, "").slice(0, 30);
+var l0 = p.get("lang") || (function(){ try { return localStorage.getItem("lang"); } catch (e) { return null; } })() || "ms";
+document.getElementById("bm").onclick = function(){ setLang("ms"); };
+document.getElementById("en").onclick = function(){ setLang("en"); };
+setLang(l0 === "en" ? "en" : "ms");
+
+// keep ?src= when moving between pages
+if (src !== "direct") {
+  document.querySelectorAll("a[data-keep]").forEach(function(a){ a.href = a.getAttribute("href") + "?src=" + src; });
+}
+// sign-up form buttons (BM form for BM, EN form for EN)
+function formUrl(){
+  var l = document.documentElement.lang === "en" ? "en" : "ms";
+  var u = l === "ms" ? (FORM_URL_MS || FORM_URL_EN) : (FORM_URL_EN || FORM_URL_MS);
+  if (u && FORM_SRC_ENTRY) u += (u.indexOf("?") > -1 ? "&" : "?") + encodeURIComponent(FORM_SRC_ENTRY) + "=" + encodeURIComponent(src);
+  return u;
+}
+function updateForm(){
+  var u = formUrl();
+  document.querySelectorAll("[data-form]").forEach(function(b){ if (u) b.href = u; });
+  var td = document.getElementById("todo"); if (td) td.hidden = !!u;
+}
+updateForm();
+// WhatsApp buttons
+document.querySelectorAll("[data-wa]").forEach(function(b){
+  if (WA_NUMBER) {
+    b.hidden = false;
+    b.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Hi SyncAble, saya berminat (sumber: " + src + ")");
+  }
+});
