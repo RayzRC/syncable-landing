@@ -93,8 +93,8 @@ header::before{background:rgba(246,249,253,.92)}
   .btn.alt{background:#fff;border:1.5px solid var(--line);color:var(--ink);margin:0;box-shadow:0 2px 6px rgba(14,42,77,.05)}
   .cta .btn.alt{margin-top:0}
   .swipe{display:block;font-size:13px;color:var(--mute);margin:10px 0 6px}
-  .scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .scrollx img{width:auto;max-width:none;min-width:760px}
+  
+  
   section{padding:20px 0}
   h2{font-size:24px}
   .cta{padding:22px 16px;text-align:left}
@@ -108,3 +108,26 @@ header::before{background:rgba(246,249,253,.92)}
 
 .brand{display:flex;align-items:center;gap:10px}
 .brandname{font-weight:800;font-size:21px;letter-spacing:-.01em;color:var(--ink)}
+
+.mobile-only{display:none}
+.illus{display:block;width:100%;height:auto}
+.illus-card{padding:10px 10px 4px;background:#fff}
+.illus-card .small{margin:6px 4px 8px}
+@media(max-width:760px){.desktop-only{display:none!important}.mobile-only{display:block}.swipe{display:none!important}}
+
+.mock{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(14,42,77,.07)}
+.mock-h{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px;background:var(--accent-soft)}
+.mock-h b{font-size:17px}.mock-h span{font-size:13px;color:var(--mute)}
+.mock-b{padding:14px 16px}
+.mock-lbl{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em}
+.mock-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.mock-cal span{display:grid;place-items:center;height:34px;border-radius:9px;font-size:13px;font-weight:700}
+.mock-cal .free{background:var(--accent-soft);color:var(--accent-ink);border:1px solid #bfe6d6}
+.mock-cal .bk{background:#eef1f5;color:#9aa6b6;text-decoration:line-through}
+.mock-cal .sel{background:var(--green);color:#fff}
+.mock-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 10px}
+.mock-row div{border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.mock-row small{display:block;color:var(--mute);font-size:12px}.mock-row b{font-size:16px}
+.mock-dep{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--ink);margin-bottom:12px}
+.mock-btn{background:var(--green);color:#fff;text-align:center;font-weight:700;padding:14px;border-radius:14px}
+.mock .small{margin:0;padding:8px 16px 12px}
