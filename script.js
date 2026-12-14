@@ -9,7 +9,7 @@ var T = {
   "nav_home": "Utama",
   "nav_about": "Tentang kami",
   "nav_join": "Daftar",
-  "swipe": "",
+  "tapzoom": "Ketik gambar untuk besarkan.",
   "illus": "Contoh paparan kalendar hos (ilustrasi). Cuba demo sebenar di bawah.",
   "mk_t": "Demo Homestay",
   "mk_sub": "Kundasang, Sabah",
@@ -86,7 +86,7 @@ var T = {
   "nav_home": "Home",
   "nav_about": "About us",
   "nav_join": "Join",
-  "swipe": "",
+  "tapzoom": "Tap the image to enlarge.",
   "illus": "Example of the host calendar (illustration). Try the real demo below.",
   "mk_t": "Demo Homestay",
   "mk_sub": "Kundasang, Sabah",
@@ -218,4 +218,15 @@ document.querySelectorAll("[data-wa]").forEach(function(b){
     else set(onAbout ? "about" : "home");
   }
   window.addEventListener("scroll", spy, {passive:true}); spy();
+})();
+
+(function(){
+  var ov=document.createElement('div');ov.className='lb';ov.hidden=true;
+  var im=document.createElement('img');ov.appendChild(im);document.body.appendChild(ov);
+  function close(){ov.hidden=true;document.body.classList.remove('lb-open');}
+  document.querySelectorAll('img.zoomable').forEach(function(el){
+    el.addEventListener('click',function(){im.src=el.src;im.alt=el.alt;ov.hidden=false;document.body.classList.add('lb-open');});
+  });
+  ov.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
