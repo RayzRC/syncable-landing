@@ -146,3 +146,4 @@ body.lb-open{overflow:hidden}
 .team h2{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 .team .person{color:var(--ink)}
 .team>.small{display:inline-block;background:rgba(255,255,255,.92);color:var(--ink);padding:6px 12px;border-radius:999px;margin-top:16px}
+.team .person{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7)}
