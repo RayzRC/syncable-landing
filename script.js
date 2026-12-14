@@ -1,6 +1,6 @@
 // ===== EDIT THESE =====
-var FORM_URL_EN = "https://forms.gle/wv4cTkYiZbuBFXEi9";  // English form
-var FORM_URL_MS = "https://forms.gle/T8iqArDhojGCt6QH9";     // paste your Bahasa Malaysia form link here (if empty, the English form is used)
+var FORM_URL_EN = "https://forms.gle/3C5Fg9jueHsU5yro7";  // English form
+var FORM_URL_MS = "https://forms.gle/vfRQ8uhR26V8T3tWA";     // paste your Bahasa Malaysia form link here (if empty, the English form is used)
 var WA_NUMBER = "601136514588";       // e.g. "60123456789" (no + or spaces). Empty = WhatsApp button hidden
 var FORM_SRC_ENTRY = "";  // optional: Google Form prefill id, e.g. "entry.123456789"
 // ======================
@@ -9,6 +9,7 @@ var T = {
   "nav_home": "Utama",
   "nav_about": "Tentang kami",
   "nav_join": "Daftar",
+  "swipe": "Geser ke tepi untuk lihat gambar penuh",
   "nav_demo": "Cuba demo",
   "try_guest": "Cuba sebagai tetamu",
   "try_host": "Cuba sebagai hos",
@@ -76,6 +77,7 @@ var T = {
   "nav_home": "Home",
   "nav_about": "About us",
   "nav_join": "Join",
+  "swipe": "Swipe sideways to see the full picture",
   "nav_demo": "Try demo",
   "try_guest": "Try as guest",
   "try_host": "Try as host",
@@ -181,3 +183,21 @@ document.querySelectorAll("[data-wa]").forEach(function(b){
     b.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Hi SyncAble, saya berminat (sumber: " + src + ")");
   }
 });
+
+// tab bar highlight
+(function(){
+  var tabs = document.querySelectorAll(".tabbar a");
+  if (!tabs.length) return;
+  var onAbout = /about\.html/.test(location.pathname);
+  function set(k){ tabs.forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-tab") === k); }); }
+  function spy(){
+    var h = window.innerHeight * 0.45;
+    var d = document.getElementById("demo"), j = document.getElementById("daftar");
+    var jt = j ? j.getBoundingClientRect().top : 1e9, dt = d ? d.getBoundingClientRect().top : 1e9;
+    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (j && (jt < h || atEnd)) set("join");
+    else if (d && dt < h) set("demo");
+    else set(onAbout ? "about" : "home");
+  }
+  window.addEventListener("scroll", spy, {passive:true}); spy();
+})();
