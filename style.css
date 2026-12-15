@@ -165,3 +165,17 @@ body.lb-open{overflow:hidden}
 .clist a:hover{color:var(--green)}
 .social-card .sicon{margin-bottom:10px;width:48px;height:48px;background:var(--accent-soft);border-color:#bfe6d6;color:var(--accent-ink)}
 @media(max-width:760px){.clist{grid-template-columns:1fr}.flink{margin-left:0;flex-basis:100%}}
+
+/* social icons: blue */
+.social-card .sicon{background:var(--soft);border-color:var(--line);color:var(--green)}
+/* back to top */
+.totop{position:fixed;right:16px;bottom:20px;z-index:55;width:48px;height:48px;border-radius:50%;border:0;background:var(--green);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(8,42,92,.3);transition:background .15s,transform .15s}
+.totop:hover{background:var(--green2);transform:translateY(-2px)}
+.totop:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.totop[hidden]{display:none}
+@media(max-width:760px){.totop{bottom:calc(88px + env(safe-area-inset-bottom));right:14px}}
+
+/* register button in navbar */
+nav a.reg{background:var(--green);color:#fff;padding:8px 16px;border-radius:999px;margin-left:4px}
+nav a.reg:hover,nav a.reg.on{background:var(--green2);color:#fff}

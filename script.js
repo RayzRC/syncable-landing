@@ -13,7 +13,22 @@ var SOCIAL = {
 // ======================
 var T = {
  "ms": {
-  "nav_contact": "Hubungi",
+  "nav_contact": "Hubungi kami",
+  "totop": "Kembali ke atas",
+  "r_h1": "Daftar sebagai pengguna awal",
+  "r_lead": "Isi borang ringkas dan kami bantu sediakan kalendar homestay anda. Percuma untuk pengguna awal.",
+  "r_h2a": "Cara daftar",
+  "r_s1": "<b>Isi borang ringkas</b> (sekitar 1 minit) tentang anda dan homestay anda.",
+  "r_s2": "<b>Kami hubungi anda di WhatsApp</b> dan tanya apa yang paling menyusahkan sekarang.",
+  "r_s3": "<b>Kami bantu masukkan tempahan</b> ke dalam kalendar, dan anda cuba sendiri.",
+  "r_h2b": "Apa yang anda dapat",
+  "r_c1h": "Percuma sekarang",
+  "r_c1": "Pengguna awal guna SyncAble tanpa bayaran semasa tempoh ujian.",
+  "r_c2h": "Bantuan persediaan",
+  "r_c2": "Kami bantu sediakan kalendar dan halaman tempahan tetamu anda.",
+  "r_c3h": "Suara anda penting",
+  "r_c3": "Maklum balas anda membentuk ciri dan harga akhir SyncAble.",
+
   "foot_follow": "Ikuti kami",
   "foot_contact": "Hubungi kami",
   "c_open": "Lihat semua cara hubungi kami",
@@ -103,7 +118,22 @@ var T = {
   "a_c": "Ada soalan atau mahu cuba? Isi borang pendaftaran atau chat dengan kami."
  },
  "en": {
-  "nav_contact": "Contact",
+  "nav_contact": "Contact us",
+  "totop": "Back to top",
+  "r_h1": "Sign up as an early user",
+  "r_lead": "Fill in a short form and we will help set up your homestay calendar. Free for early users.",
+  "r_h2a": "How to sign up",
+  "r_s1": "<b>Fill in the short form</b> (about 1 minute) about you and your homestay.",
+  "r_s2": "<b>We contact you on WhatsApp</b> and ask what is hardest for you right now.",
+  "r_s3": "<b>We help add your bookings</b> to the calendar, and you try it yourself.",
+  "r_h2b": "What you get",
+  "r_c1h": "Free for now",
+  "r_c1": "Early users use SyncAble for free during the test period.",
+  "r_c2h": "Setup help",
+  "r_c2": "We help set up your calendar and your guest booking page.",
+  "r_c3h": "Your voice matters",
+  "r_c3": "Your feedback shapes the features and the final price of SyncAble.",
+
   "foot_follow": "Follow us",
   "foot_contact": "Contact us",
   "c_open": "See all ways to contact us",
@@ -264,18 +294,26 @@ document.querySelectorAll("[data-email]").forEach(function(a){ a.textContent = E
 (function(){
   var tabs = document.querySelectorAll(".tabbar a");
   if (!tabs.length) return;
-  var onAbout = /about\.html/.test(location.pathname), onContact = /contact\.html/.test(location.pathname);
-  function set(k){ tabs.forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-tab") === k); }); }
-  function spy(){
-    var h = window.innerHeight * 0.45;
-    var d = document.getElementById("demo"), j = document.getElementById("daftar");
-    var jt = j ? j.getBoundingClientRect().top : 1e9, dt = d ? d.getBoundingClientRect().top : 1e9;
-    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    if (j && (jt < h || atEnd)) set("join");
-    else if (d && dt < h) set("demo");
-    else set(onAbout ? "about" : onContact ? "none" : "home");
-  }
-  window.addEventListener("scroll", spy, {passive:true}); spy();
+  var k = /about\.html/.test(location.pathname) ? "about" : /contact\.html/.test(location.pathname) ? "contact" : /register\.html/.test(location.pathname) ? "register" : "home";
+  tabs.forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-tab") === k); });
+})();
+
+// back to top button
+(function(){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "totop"; b.hidden = true;
+  b.setAttribute("data-t-label", "totop");
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(b);
+  function lab(){ var l = document.documentElement.lang === "en" ? "en" : "ms"; b.setAttribute("aria-label", T[l].totop); b.title = T[l].totop; }
+  lab();
+  var oldSet = setLang; setLang = function(l){ oldSet(l); lab(); };
+  function vis(){ b.hidden = window.scrollY < 500; }
+  window.addEventListener("scroll", vis, {passive:true}); vis();
+  b.addEventListener("click", function(){
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
+  });
 })();
 
 (function(){
